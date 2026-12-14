@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://media.bitcoinrecovery.site/seedrecon-wordmark.png" alt="SeedRecon — Lost Crypto Wallet & Seed Phrase Recovery Suite" width="660">
+    <img src="https://media.bitcoinrecovery.site/seedrecon-github-banner.png" alt="SeedRecon — Lost Crypto Wallet & Seed Phrase Recovery Suite" width="780">
 </p>
 
 <h1 align="center">SeedRecon & SeedRecon Builder — Native Windows Cryptocurrency Wallet, Seed Phrase & Private Key Recovery Suite</h1>

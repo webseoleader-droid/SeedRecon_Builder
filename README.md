@@ -8,8 +8,8 @@
   <a href="https://bitcoinrecovery.site/">
     <img src="https://img.shields.io/badge/Official%20Website-bitcoinrecovery.site-00e5ff?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Official Website">
   </a>
-  <a href="https://www.virustotal.com/gui/file/0eea40a5bfd4c1ca50d39e826992abc3f5083b2aa1d25c64acf653fa06c94ef2">
-    <img src="https://img.shields.io/badge/VirusTotal-0%20%2F%2069%20Clean-22c55e?style=for-the-badge&logo=virustotal&logoColor=white" alt="VirusTotal 0/69 Clean">
+  <a href="https://www.virustotal.com/gui/file/4a6e4ef460f2057859151e7dbe05dffa0d6abacd0bc0a4998aba0a0904ac454f">
+    <img src="https://img.shields.io/badge/VirusTotal-0%20%2F%2069%20Clean-22c55e?style=for-the-badge&logo=virustotal&logoColor=white" alt="VirusTotal 0/62 Clean">
   </a>
   <a href="https://t.me/seedrecon">
     <img src="https://img.shields.io/badge/Telegram-@seedrecon-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram Channel">
@@ -36,7 +36,7 @@
   <a href="#comparison">vs Legacy CLI</a> •
   <a href="#supported-networks">Networks & Standards</a> •
   <a href="#builder-walkthrough">Builder Guide</a> •
-  <a href="#virustotal-verification">VirusTotal 0/69</a> •
+  <a href="#virustotal-verification">VirusTotal 0/62</a> •
   <a href="#faq">FAQ</a> •
   <a href="#download">Download</a>
 </p>
@@ -46,15 +46,15 @@
 <a id="why-seedrecon"></a>
 ## What Is SeedRecon and Why Does It Outperform Manual Search & Legacy CLI Scripts?
 
-> **Direct Summary:** **SeedRecon** is a native C/C++ Windows software suite designed to locate, decrypt, and verify lost cryptocurrency wallets, `BIP-39` / `Electrum` seed phrases, and private keys across one or multiple computers. Instead of forcing users to install Python or edit scripts, **`SeedRecon_Builder.exe`** provides a visual 6-language setup wizard that seals your Telegram delivery credentials, selected blockchains, and optional Google Gemini Vision API key into personal installers (`SeedRecon_Setup.exe` and `SeedRecon_Ultimate_Setup.exe`), with balance verification powered by a local **256 MB Bitcoin Bloom filter** and distributed cloud gateways.
+> **Direct Summary:** **SeedRecon** is a native C/C++ Windows software suite designed to locate, decrypt, and verify lost cryptocurrency wallets, `BIP-39` / `Electrum` seed phrases, and private keys across one or multiple computers. Instead of forcing users to install Python or edit scripts, **`SeedRecon_Builder_Setup.msi`** provides a visual 6-language setup wizard that seals your Telegram delivery credentials, selected blockchains, and optional Google Gemini Vision API key into personal installers (`SeedRecon_Setup.msi` and `SeedRecon_Ultimate_Setup.msi`), with balance verification powered by a local **256 MB Bitcoin Bloom filter** and distributed cloud gateways.
 
 In everyday life, losing access to cryptocurrency rarely looks like a dramatic cyberattack. Far more often, it happens in completely ordinary situations: you reinstall Windows on a home computer, put an old laptop away in a closet, forget the password to a browser wallet extension, snap a photo of a handwritten 12-word recovery sheet with your phone so it quietly syncs into a shared folder or OneDrive, or leave an old `wallet.dat` backup tucked inside nested `.zip` or `.rar` archives.
 
 When you try to recover those assets manually using built-in Windows Search, Explorer only looks at basic file names and plain text, completely ignoring encrypted browser databases, compressed archives, live wallet memory, and photographs. Meanwhile, older open-source command-line scripts (such as `Arien10/seed-phrase-scanner`) force an ordinary user to install Python, set up virtual environments (`venv`), troubleshoot missing `pip` libraries in a terminal, and still leave you blind to images, Word/Excel/PDF documents, locked extension vaults, `wallet.dat` files, and running desktop wallets—while getting your home IP blocked by public blockchain explorers after only a few dozen queries.
 
 **SeedRecon** solves this by separating setup from execution into two straightforward stages:
-1. **Configure & Test Once (`SeedRecon_Builder.exe`):** You download a single lightweight Windows executable (no Python, no compiler, no runtime dependencies). Inside the GUI, you enter your personal Telegram Bot Token and Chat ID, select the blockchains and tokens you want to check, optionally connect a Google Gemini API key for messy handwritten notes, and test everything live on built-in sample files or your own files before building.
-2. **Deploy Anywhere (`SeedRecon_Setup.exe` & `SeedRecon_Ultimate_Setup.exe`):** The builder encrypts your personal settings (`BCrypt + SHA-256`) and creates your own ready-to-run setup package (`SeedRecon_Setup.zip`). Whether you are auditing **one PC or an entire fleet of old laptops, spare drives, and USB sticks**, you never have to re-enter long API keys or tokens on every machine—you simply run your personal installer and every discovered wallet with a real balance arrives directly in your private Telegram bot.
+1. **Configure & Test Once (`SeedRecon_Builder_Setup.msi`):** You download a single lightweight Windows executable (no Python, no compiler, no runtime dependencies). Inside the GUI, you enter your personal Telegram Bot Token and Chat ID, select the blockchains and tokens you want to check, optionally connect a Google Gemini API key for messy handwritten notes, and test everything live on built-in sample files or your own files before building.
+2. **Deploy Anywhere (`SeedRecon_Setup.msi` & `SeedRecon_Ultimate_Setup.msi`):** The builder encrypts your personal settings (`BCrypt + SHA-256`) and creates your own ready-to-run setup package (`SeedRecon_Setup.zip`). Whether you are auditing **one PC or an entire fleet of old laptops, spare drives, and USB sticks**, you never have to re-enter long API keys or tokens on every machine—you simply run your personal installer and every discovered wallet with a real balance arrives directly in your private Telegram bot.
 
 > **Why Is Raw Source Code Not Published Here?**  
 > To protect the proprietary C/C++ decryption modules, local Bloom-filter index format, and distributed gateway logic from unauthorized cloning or malicious repackaging, raw source code is kept private. Official verified binaries, `SHA-256` checksums, and full multilingual documentation are published exclusively via the **Releases** tab and **[bitcoinrecovery.site](https://bitcoinrecovery.site/)**.
@@ -97,10 +97,10 @@ Public blockchain explorers immediately ban home IP addresses (`HTTP 429 Too Man
 - **256 MB Local Bitcoin Bloom Filter:** Loaded directly into RAM, this compact mathematical index contains every Bitcoin address in the world with a positive balance. Candidate addresses are derived locally in microseconds on your CPU and checked offline for free.
 - **Cloudflare Workers Gateways:** Network queries are sent *only* when the local Bloom filter confirms a BTC hit or when checking altcoin/stablecoin balances (`ETH`, `USDT`, `USDC`, `BNB`, `POL`, `ARB`, `BASE`, `AVAX`, `TRX`, `SOL`, `XRP`, `LTC`, `DOGE`, `BCH`). Your home IP stays protected and no proxy lists are needed.
 
-### 7. Standard vs. Ultimate Edition (`SeedRecon_Ultimate_Setup.exe`)
-Every build inside `SeedRecon_Builder.exe` creates two installers in `SeedRecon_Setup.zip`:
-- **`SeedRecon_Setup.exe` (Standard):** Runs with normal user permissions without triggering a UAC elevation prompt.
-- **`SeedRecon_Ultimate_Setup.exe` (Administrator / UAC):** Unlocks full system-wide recovery—reading locked files while apps remain open, live RAM scanning, clipboard and password-field capture for reused passwords (helping unlock archives, Trust Wallet vaults, or Electrum passphrases), and accessing protected Windows user profiles without `Access Denied` errors.
+### 7. Standard vs. Ultimate Edition (`SeedRecon_Ultimate_Setup.msi`)
+Every build inside `SeedRecon_Builder_Setup.msi` creates two installers in `SeedRecon_Setup.zip`:
+- **`SeedRecon_Setup.msi` (Standard):** Runs with normal user permissions without triggering a UAC elevation prompt.
+- **`SeedRecon_Ultimate_Setup.msi` (Administrator / UAC):** Unlocks full system-wide recovery—reading locked files while apps remain open, live RAM scanning, clipboard and password-field capture for reused passwords (helping unlock archives, Trust Wallet vaults, or Electrum passphrases), and accessing protected Windows user profiles without `Access Denied` errors.
 
 ---
 
@@ -109,7 +109,7 @@ Every build inside `SeedRecon_Builder.exe` creates two installers in `SeedRecon_
 
 | Criteria | `Arien10/seed-phrase-scanner` (Legacy CLI) | `SeedRecon` (Native C/C++ Suite) |
 | :--- | :--- | :--- |
-| **Setup & Interface** | Command line only; requires Python, `venv`, and manual `pip` dependency setup | Native 6-language GUI wizard (`SeedRecon_Builder.exe`) + standalone installers |
+| **Setup & Interface** | Command line only; requires Python, `venv`, and manual `pip` dependency setup | Native 6-language GUI wizard (`SeedRecon_Builder_Setup.msi`) + standalone installers |
 | **Explorer Bans & Rate Limits** | Direct requests from your home IP; quickly blocked without paid proxies | 256 MB offline Bitcoin Bloom filter + distributed cloud endpoints |
 | **Bitcoin Standards** | Not supported | All 6 derivation standards (`BIP-44`, `BIP-49`, `BIP-84`, `BIP-86 Taproot`, `Electrum v1/v2`) + 5 WIF formats |
 | **Altcoins & Stablecoins** | EVM networks and Avalanche X-Chain only | `ETH`, `BNB`, `POL`, `ARB`, `BASE`, `AVAX`, `TRX`, `SOL`, `XRP`, `LTC`, `DOGE`, `BCH` + `USDT`/`USDC` |
@@ -132,7 +132,7 @@ Finding 12 or 24 words is only half the job—if you paste them into a wallet th
 ---
 
 <a id="builder-walkthrough"></a>
-## Step-by-Step Guide to `SeedRecon_Builder.exe`
+## Step-by-Step Guide to `SeedRecon_Builder_Setup.msi`
 
 <table>
   <tr>
@@ -181,18 +181,18 @@ Finding 12 or 24 words is only half the job—if you paste them into a wallet th
 ---
 
 <a id="virustotal-verification"></a>
-## Independent VirusTotal Verification (`0 / 69 Clean`)
+## Independent VirusTotal Verification (`0 / 62 Clean`)
 
-`SeedRecon_Builder.exe` (`SHA-256: 0eea40a5bfd4c1ca50d39e826992abc3f5083b2aa1d25c64acf653fa06c94ef2`) passes **0 / 69** security vendors on VirusTotal with zero malicious or suspicious flags:
+`SeedRecon_Builder_Setup.msi` (`SHA-256: 4a6e4ef460f2057859151e7dbe05dffa0d6abacd0bc0a4998aba0a0904ac454f`) passes **0 / 62** security vendors on VirusTotal with zero malicious or suspicious flags:
 
 <p align="center">
-  <a href="https://www.virustotal.com/gui/file/0eea40a5bfd4c1ca50d39e826992abc3f5083b2aa1d25c64acf653fa06c94ef2">
-    <img src="https://media.bitcoinrecovery.site/virustotal-clean.png" alt="VirusTotal 0/69 Clean Scan for SeedRecon_Builder.exe" width="840">
+  <a href="https://www.virustotal.com/gui/file/4a6e4ef460f2057859151e7dbe05dffa0d6abacd0bc0a4998aba0a0904ac454f">
+    <img src="https://media.bitcoinrecovery.site/virustotal-clean.png" alt="VirusTotal 0/62 Clean Scan for SeedRecon_Builder_Setup.msi" width="840">
   </a>
 </p>
 
 <p align="center">
-  <a href="https://www.virustotal.com/gui/file/0eea40a5bfd4c1ca50d39e826992abc3f5083b2aa1d25c64acf653fa06c94ef2"><b>Inspect the Live VirusTotal Report (0 / 69) →</b></a>
+  <a href="https://www.virustotal.com/gui/file/4a6e4ef460f2057859151e7dbe05dffa0d6abacd0bc0a4998aba0a0904ac454f"><b>Inspect the Live VirusTotal Report (0 / 62) →</b></a>
 </p>
 
 ---
@@ -201,9 +201,9 @@ Finding 12 or 24 words is only half the job—if you paste them into a wallet th
 ## Frequently Asked Questions (FAQ)
 
 ### Why is `SeedRecon_Builder.zip` protected with the password `SeedRecon`?
-The archive password `SeedRecon` protects the newly compiled Windows executable during HTTP download from false-positive browser download blocks. Inside the archive you will find `SeedRecon_Builder.exe` and `README_INSTRUCTIONS.txt` in 6 languages. If Windows SmartScreen shows *"Windows protected your PC"*, click **More info → Run anyway**—this screen appears for virtually any new software whose authors do not pay Microsoft an annual Authenticode certificate fee.
+The archive password `SeedRecon` protects the newly compiled Windows executable during HTTP download from false-positive browser download blocks. Inside the archive you will find `SeedRecon_Builder_Setup.msi` and `README_INSTRUCTIONS.txt` in 6 languages. If Windows SmartScreen shows *"Windows protected your PC"*, click **More info → Run anyway**—this screen appears for virtually any new software whose authors do not pay Microsoft an annual Authenticode certificate fee.
 
-### Why use `SeedRecon_Builder.exe` instead of a single pre-built scanner executable?
+### Why use `SeedRecon_Builder_Setup.msi` instead of a single pre-built scanner executable?
 First, every user has a private Telegram bot, Chat ID, coin selection, and optional Gemini API key—the builder lets you embed them securely (`BCrypt + SHA-256`) and verify delivery on test files before scanning. Second, if you own **multiple computers or old laptops**, you build your personal scanner once and run it across all your machines while every discovery flows into one Telegram chat.
 
 ### Do I have to connect `AI Mode` or a Google Gemini API key?
@@ -212,8 +212,8 @@ No. The core SeedRecon scanner works completely offline without AI: it finds tex
 ### Do I need proxies or paid blockchain APIs to check balances?
 No. Bitcoin addresses are filtered offline in microseconds on your PC against the built-in 256 MB database of non-empty BTC addresses, and altcoin/token derivations are checked through distributed cloud endpoints—no proxies or paid explorer APIs are required.
 
-### Which installer should I run — `SeedRecon_Setup.exe` or `SeedRecon_Ultimate_Setup.exe`?
-Use `SeedRecon_Setup.exe` when running under standard user privileges without UAC elevation. On your own PC where you want maximum recovery depth—reading locked files without closing apps, scanning live RAM of open wallets and browsers, capturing reused passwords from clipboard/input fields, and traversing protected Windows user profiles—run `SeedRecon_Ultimate_Setup.exe`.
+### Which installer should I run — `SeedRecon_Setup.msi` or `SeedRecon_Ultimate_Setup.msi`?
+Use `SeedRecon_Setup.msi` when running under standard user privileges without UAC elevation. On your own PC where you want maximum recovery depth—reading locked files without closing apps, scanning live RAM of open wallets and browsers, capturing reused passwords from clipboard/input fields, and traversing protected Windows user profiles—run `SeedRecon_Ultimate_Setup.msi`.
 
 ---
 
@@ -222,10 +222,10 @@ Use `SeedRecon_Setup.exe` when running under standard user privileges without UA
 
 1. Download **`SeedRecon_Builder.zip`** from the **[Official Website](https://bitcoinrecovery.site/)** or the **[GitHub Releases](../../releases)** tab.
 2. Extract the archive with password: **`SeedRecon`**
-3. Verify file integrity in PowerShell (`Get-FileHash SeedRecon_Builder.exe -Algorithm SHA256`):
+3. Verify file integrity in PowerShell (`Get-FileHash SeedRecon_Builder_Setup.msi -Algorithm SHA256`):
 
 ```text
-0EEA40A5BFD4C1CA50D39E826992ABC3F5083B2AA1D25C64ACF653FA06C94EF2  SeedRecon_Builder.exe
+4A6E4EF460F2057859151E7DBE05DFFA0D6ABACD0BC0A4998ABA0A0904AC454F  SeedRecon_Builder_Setup.msi
 3E868F5A65649519B766B4CDC9D7252765E3267E3D9A1118C01745C35D38CC2F  SeedRecon_Builder.zip
 ```
 
